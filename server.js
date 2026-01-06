@@ -1,8 +1,8 @@
 const express = require('express');
 const app = express();
-app.get('/timestamp',(req, res) =>{
-    res.send(new Date().toString());
-})
+const time = require('./router/timestamproute');
+
+app.use('/timestamp', time);
 app.listen(3000,()=>{
     console.log('server is running');
 })
